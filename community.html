@@ -17,7 +17,7 @@ header{border-bottom:1px solid var(--line);background:#09121bea;position:sticky;
 <main class="wrap">
 <section class="hero"><h1>مجتمع NEXUS للاعبين</h1><p>ابحث عن لاعبين يشاركونك اللعبة واللغة، وأنشئ إعلاناً للعثور على فريق.</p></section>
 <section class="panel" id="authPanel"><h2>سجّل الدخول للانضمام</h2><p class="muted">يتطلب المجتمع حساباً مؤكداً بالبريد الإلكتروني. لا تدخل كلمة مرور Steam أو أي حساب ألعاب.</p>
-<form id="authForm" class="grid"><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="email"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" required minlength="8" autocomplete="current-password"></div><div class="row"><button id="login" type="submit">تسجيل الدخول</button><button id="signup" class="secondary" type="button">إنشاء حساب</button><button id="reset" class="secondary" type="button">استعادة كلمة المرور</button></div></form><p id="authMsg" class="status" role="status"></p></section>
+<form id="authForm" class="grid"><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="email"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" required minlength="8" autocomplete="current-password"></div><div class="row"><button id="login" type="submit">تسجيل الدخول</button><button id="signup" class="secondary" type="button">إنشاء حساب</button><button id="reset" class="secondary" type="button">استعادة كلمة المرور</button></div></form><button id="googleLogin" class="secondary" type="button" style="width:100%;margin-top:10px">المتابعة باستخدام Google</button><p id="authMsg" class="status" role="status"></p></section>
 <div id="app" class="hidden">
 <section class="panel"><div class="topline"><div><h2 style="margin:0">ملفي كلاعب</h2><p class="muted" style="margin:0">اسم اللاعب ظاهر للمستخدمين المسجلين فقط.</p></div><span class="tag">حساب موثّق</span></div>
 <form id="profileForm" class="grid">
@@ -44,14 +44,21 @@ const $=id=>document.getElementById(id);
 const msg=(id,s)=>$(id).textContent=s||'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function refresh(){
- const {data:{user}}=await client.auth.getUser(); currentUser=user;
- $('authPanel').classList.toggle('hidden',!!user); $('app').classList.toggle('hidden',!user); $('signOut').classList.toggle('hidden',!user);
- if(!user)return;
+ const {data:{user}}=await client.auth.getUser();
+ currentUser=user;
+ if(currentUser && !currentUser.email_confirmed_at){
+  await client.auth.signOut();
+  currentUser=null;
+  msg('authMsg','يجب تأكيد بريدك الإلكتروني أولاً قبل دخول المجتمع.');
+ }
+ $('authPanel').classList.toggle('hidden',!!currentUser); $('app').classList.toggle('hidden',!currentUser); $('signOut').classList.toggle('hidden',!currentUser);
+ if(!currentUser)return;
  await loadProfile(); await loadPlayers(); await loadPosts(); await loadRequests();
 }
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'تم تسجيل الدخول');if(!error)await refresh()});
 $('signup').onclick=async()=>{const {data,error}=await client.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{emailRedirectTo:location.origin+location.pathname}});msg('authMsg',error?error.message:(data.session?'تم إنشاء الحساب':'تم إرسال رابط التأكيد إلى بريدك الإلكتروني'))};
 $('reset').onclick=async()=>{const email=$('email').value.trim();if(!email){msg('authMsg','اكتب البريد أولاً');return}const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg('authMsg',error?error.message:'إذا كان البريد مسجلاً فستصلك رسالة الاستعادة')};
+$('googleLogin').onclick=async()=>{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)msg('authMsg',error.message)};
 $('signOut').onclick=async()=>{await client.auth.signOut();await refresh()};
 async function loadProfile(){
  const {data,error}=await client.from('community_profiles').select('*').eq('user_id',currentUser.id).maybeSingle();
