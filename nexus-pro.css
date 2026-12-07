@@ -226,3 +226,44 @@ body:has(.panel) .topline{margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* NEXUS community spotlight */
+.community-spotlight{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+  margin:34px 0 20px;padding:clamp(24px,5vw,48px);
+  border:1px solid rgba(84,240,192,.28);border-radius:24px;
+  background:
+    radial-gradient(circle at 85% 50%,rgba(69,200,255,.15),transparent 24rem),
+    linear-gradient(125deg,#10232d,#0b141e 70%);
+  box-shadow:var(--nx-shadow)
+}
+.community-spotlight:before{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(84,240,192,.035),transparent);
+  pointer-events:none
+}
+.community-spotlight-copy{max-width:650px}
+.community-kicker{
+  color:var(--nx-mint);font-size:.78rem;font-weight:900;letter-spacing:2px
+}
+.community-spotlight h2{
+  margin:9px 0;font-size:clamp(1.55rem,3.6vw,2.35rem);
+  line-height:1.35;text-wrap:balance
+}
+.community-spotlight p{max-width:590px;color:#b8c8d3;line-height:1.95;margin:0 0 20px}
+.community-spotlight-mark{
+  width:160px;height:160px;flex:0 0 160px;display:grid;place-items:center;
+  border:1px solid rgba(84,240,192,.28);border-radius:42px;
+  transform:rotate(-9deg);
+  background:linear-gradient(145deg,rgba(84,240,192,.1),rgba(69,200,255,.08));
+  box-shadow:0 0 70px rgba(84,240,192,.09),inset 0 0 35px rgba(69,200,255,.06);
+  font:900 4rem Orbitron,sans-serif;direction:ltr
+}
+.community-spotlight-mark span{color:var(--nx-mint);text-shadow:0 0 24px rgba(84,240,192,.3)}
+.community-spotlight-mark i{font-style:normal;color:var(--nx-cyan);margin-top:-65px;margin-inline-start:55px;font-size:2.5rem}
+@media(max-width:620px){
+  .community-spotlight{padding:22px;gap:12px}
+  .community-spotlight-mark{width:82px;height:82px;flex-basis:82px;border-radius:24px;font-size:2.2rem}
+  .community-spotlight-mark i{font-size:1.3rem;margin-top:-34px;margin-inline-start:28px}
+}
