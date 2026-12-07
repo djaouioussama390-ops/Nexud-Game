@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d13"><title>NEXUS GAMES — لوحة الإدارة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d13;--panel:#111d28;--line:#263847;--txt:#f4f8fb;--muted:#9aabb9;--mint:#54f0c0;--cyan:#45c8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#12313a 0,transparent 34%),var(--bg);color:var(--txt);font-family:Cairo,sans-serif}
+.wrap{width:min(980px,calc(100% - 28px));margin:30px auto}.brand{font:800 1.25rem Orbitron,sans-serif;direction:ltr;color:var(--mint);text-align:center}.sub{text-align:center;color:var(--muted);margin:6px 0 24px}
+.notice{padding:14px;border:1px solid #856b2c;background:#332a164d;border-radius:12px;color:#ffe3a3;margin-bottom:18px;font-size:.9rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button,.action{border:1px solid var(--line);background:#172632;color:var(--txt);padding:10px 15px;border-radius:10px;font:700 .9rem Cairo;cursor:pointer}.tabs button.active,.primary{background:linear-gradient(110deg,var(--mint),var(--cyan));color:#061018;border:0}
+.panel{background:#101a24;border:1px solid var(--line);border-radius:18px;padding:20px}.panel h2{margin:0 0 14px;font-size:1.15rem}
+label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 5px}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #304656;background:#09131c;color:white;font: .95rem Cairo}textarea{min-height:90px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.item{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}.item small{display:block;color:var(--muted)}.delete{background:#49232b;color:#ffdce0;border:0;padding:7px 10px;border-radius:8px;cursor:pointer}
+.help{color:var(--muted);font-size:.84rem;line-height:1.8}.hidden{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:15px}.wrap{margin:18px auto}}
+</style></head>
+<body><main class="wrap">
+<div class="brand">NEXUS GAMES</div><div class="sub">لوحة إدارة المحتوى · Content Manager</div>
+<div class="notice"><b>مهم:</b> هذه لوحة إعداد محتوى تعمل محلياً في متصفحك، وليست نظام تسجيل دخول أو نشر مباشر. بعد إضافة المحتوى اضغط «تصدير content.json»، ثم ارفع الملف الناتج إلى استضافة الموقع بجانب index.html حتى يظهر للزوار. لا ترفع هذه الصفحة للعامة إذا لا تريد أن يراها أحد.</div>
+<div class="tabs"><button class="active" data-tab="game">إضافة لعبة / مراجعة</button><button data-tab="guide">إضافة شرح</button><button data-tab="manage">إدارة المحتوى</button></div>
+<section class="panel" id="game">
+<h2>إضافة لعبة أو مراجعة</h2>
+<form id="gameForm">
+<label>اسم اللعبة أو عنوان المقال</label><input name="title" required maxlength="90" placeholder="مثال: مراجعة Battlefield">
+<div class="grid"><div><label>التصنيف</label><input name="category" placeholder="FPS / PC / Review"></div><div><label>الشارة</label><input name="tag" placeholder="PC أو REVIEW"></div></div>
+<label>وصف مختصر</label><textarea name="description" required maxlength="260" placeholder="اكتب وصفاً واضحاً ومختصراً..."></textarea>
+<label>رابط صورة (اختياري، https)</label><input name="image" type="url" placeholder="https://...">
+<label>رابط المقال أو المصدر (اختياري، https)</label><input name="url" type="url" placeholder="https://...">
+<div class="buttons"><button class="action primary">إضافة إلى القائمة</button></div>
+</form></section>
+<section class="panel hidden" id="guide">
+<h2>إضافة شرح أو دليل</h2>
+<form id="guideForm">
+<label>عنوان الشرح</label><input name="title" required maxlength="90" placeholder="مثال: أفضل إعدادات FPS">
+<label>وصف مختصر</label><textarea name="description" required maxlength="260" placeholder="ماذا سيتعلم القارئ؟"></textarea>
+<label>رابط صورة (اختياري، https)</label><input name="image" type="url" placeholder="https://...">
+<label>رابط الشرح (اختياري، https)</label><input name="url" type="url" placeholder="https://...">
+<div class="buttons"><button class="action primary">إضافة الشرح</button></div>
+</form></section>
+<section class="panel hidden" id="manage">
+<h2>المحتوى المضاف</h2><div id="items"></div>
+<div class="buttons"><button class="action primary" id="export">تصدير content.json</button><button class="action" id="importBtn">استيراد نسخة JSON</button><input class="hidden" id="importFile" type="file" accept="application/json,.json"><button class="action" id="clear">حذف كل المحتوى المضاف</button></div>
+<p class="help">احتفظ بنسخة JSON عند كل تحديث. بعد التصدير، ارفع content.json إلى نفس مجلد الموقع على الاستضافة مع استبدال النسخة القديمة.</p>
+</section>
+<p class="help">نصيحة: استخدم صوراً تملك حق نشرها أو صوراً مرخصة، واكتب مراجعاتك وشروحاتك بنفسك.</p>
+</main>
+<script>
+const KEY='nexus_games_admin_content_v1';
+let data={games:[],guides:[]};
+const $=id=>document.getElementById(id);
+function validUrl(v){return !v||/^https:\\/\\//i.test(v)}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');data={games:Array.isArray(x.games)?x.games:[],guides:Array.isArray(x.guides)?x.guides:[]}}catch(e){data={games:[],guides:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function add(form,type){const f=new FormData(form),item=Object.fromEntries(f.entries());if(!validUrl(item.image)||!validUrl(item.url)){alert('استعمل روابط تبدأ بـ https:// فقط');return}data[type].push(item);save();form.reset();alert('تمت الإضافة إلى القائمة المحلية. صدّر JSON لنشرها على الموقع.')}
+$('gameForm').addEventListener('submit',e=>{e.preventDefault();add(e.target,'games')});
+$('guideForm').addEventListener('submit',e=>{e.preventDefault();add(e.target,'guides')});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['game','guide','manage'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));render()}));
+function render(){const box=$('items');box.innerHTML='';[['games','الألعاب والمراجعات'],['guides','الشروحات']].forEach(([key,label])=>{const h=document.createElement('h3');h.textContent=label+' ('+data[key].length+')';box.appendChild(h);data[key].forEach((x,i)=>{const row=document.createElement('div');row.className='item';const info=document.createElement('div');const strong=document.createElement('b');strong.textContent=x.title;const small=document.createElement('small');small.textContent=x.description;info.append(strong,small);const del=document.createElement('button');del.className='delete';del.textContent='حذف';del.onclick=()=>{data[key].splice(i,1);save()};row.append(info,del);box.appendChild(row)})})}
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='content.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.games)||!Array.isArray(x.guides))throw Error();data=x;save();alert('تم استيراد المحتوى')}catch(err){alert('ملف JSON غير صالح')}e.target.value=''};
+$('clear').onclick=()=>{if(confirm('هل أنت متأكد من حذف كل المحتوى المحلي؟')){data={games:[],guides:[]};save()}};
+load();render();
+</script></body></html>
