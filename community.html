@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d13"><title>NEXUS COMMUNITY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d13;--panel:#111e29;--line:#2a3d4b;--txt:#f3f8fb;--muted:#9aabb9;--mint:#54f0c0;--cyan:#45c8ff;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Cairo,sans-serif;line-height:1.7}a{color:var(--mint);text-decoration:none}.wrap{width:min(1100px,calc(100% - 28px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#09121bea;position:sticky;top:0;z-index:5}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}.brand{font:900 1.1rem Orbitron,sans-serif;direction:ltr;color:var(--mint)}.muted{color:var(--muted)}button,.btn{font:800 .9rem Cairo;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:linear-gradient(110deg,var(--mint),var(--cyan));color:#07131a}.secondary{background:#172936;color:var(--txt);border:1px solid var(--line)}.danger{background:#3b2028;color:#ffcbd2;border:1px solid #78404a}
+.hero{padding:28px 0 14px}.hero h1{margin:0;font-size:clamp(1.7rem,5vw,2.7rem)}.hero p{color:var(--muted);margin:5px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:5px;margin:9px 0}.field input,.field textarea,.field select{width:100%;background:#08131d;border:1px solid #304656;color:white;border-radius:9px;padding:10px;font:inherit}.field textarea{min-height:76px;resize:vertical}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.status{min-height:24px;color:var(--gold);font-size:.85rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{background:#0b1721;border:1px solid var(--line);border-radius:12px;padding:13px}.item h3{margin:0 0 4px;font-size:1rem}.item p{margin:3px 0;color:var(--muted);font-size:.88rem}.hidden{display:none!important}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{font-size:.75rem;color:var(--mint);border:1px solid #286b5c;padding:2px 8px;border-radius:30px}
+@media(max-width:650px){.grid,.cards{grid-template-columns:1fr}.panel{padding:14px}.bar{align-items:flex-start}}
+</style></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="./index.html">NEXUS COMMUNITY</a><div class="row" style="flex:0"><a href="./index.html">الرئيسية</a><button id="signOut" class="secondary hidden" type="button">خروج</button></div></div></header>
+<main class="wrap">
+<section class="hero"><h1>مجتمع NEXUS للاعبين</h1><p>ابحث عن لاعبين يشاركونك اللعبة واللغة، وأنشئ إعلاناً للعثور على فريق.</p></section>
+<section class="panel" id="authPanel"><h2>سجّل الدخول للانضمام</h2><p class="muted">يتطلب المجتمع حساباً مؤكداً بالبريد الإلكتروني. لا تدخل كلمة مرور Steam أو أي حساب ألعاب.</p>
+<form id="authForm" class="grid"><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="email"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" required minlength="8" autocomplete="current-password"></div><div class="row"><button id="login" type="submit">تسجيل الدخول</button><button id="signup" class="secondary" type="button">إنشاء حساب</button><button id="reset" class="secondary" type="button">استعادة كلمة المرور</button></div></form><p id="authMsg" class="status" role="status"></p></section>
+<div id="app" class="hidden">
+<section class="panel"><div class="topline"><div><h2 style="margin:0">ملفي كلاعب</h2><p class="muted" style="margin:0">اسم اللاعب ظاهر للمستخدمين المسجلين فقط.</p></div><span class="tag">حساب موثّق</span></div>
+<form id="profileForm" class="grid">
+<div class="field"><label>اسم اللاعب (3–24 حرفاً إنجليزياً أو أرقاماً أو _)</label><input id="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}"></div>
+<div class="field"><label>الاسم الظاهر</label><input id="displayName" maxlength="40"></div>
+<div class="field"><label>الدولة (رمز من حرفين مثل DZ)</label><input id="country" maxlength="2" placeholder="DZ"></div>
+<div class="field"><label>اللغة (مثل ar أو en)</label><input id="language" maxlength="5" placeholder="ar"></div>
+<div class="field"><label>الألعاب المفضلة (افصل بينها بفاصلة)</label><input id="games" placeholder="eFootball, PUBG, Battlefield"></div>
+<div class="field"><label>نبذة قصيرة</label><textarea id="bio" maxlength="280"></textarea></div>
+<div class="row"><label><input id="discoverable" type="checkbox" checked> السماح للاعبين بالعثور على ملفي</label><button type="submit">حفظ الملف</button></div>
+</form><p id="profileMsg" class="status" role="status"></p></section>
+<section class="panel"><h2>اكتشف اللاعبين</h2><div class="row"><input id="searchGame" placeholder="اللعبة (اختياري)" style="background:#08131d;color:white;border:1px solid #304656;border-radius:9px;padding:10px"><input id="searchCountry" placeholder="الدولة DZ" maxlength="2" style="background:#08131d;color:white;border:1px solid #304656;border-radius:9px;padding:10px"><input id="searchLanguage" placeholder="اللغة ar" maxlength="5" style="background:#08131d;color:white;border:1px solid #304656;border-radius:9px;padding:10px"><button id="searchPlayers">بحث</button></div><div id="players" class="cards" style="margin-top:12px"></div><p id="playersMsg" class="status"></p></section>
+<section class="panel"><h2>ابحث عن فريق (LFG)</h2><form id="lfgForm" class="grid"><div class="field"><label>اللعبة</label><input id="lfgGame" required maxlength="60"></div><div class="field"><label>عنوان الإعلان</label><input id="lfgTitle" required minlength="5" maxlength="100" placeholder="نبحث عن لاعبين للعب Ranked"></div><div class="field"><label>المنصة</label><input id="lfgPlatform" maxlength="40" placeholder="PC / PlayStation / Mobile"></div><div class="field"><label>المنطقة أو الدولة</label><input id="lfgRegion" maxlength="60"></div><div class="field"><label>اللغة</label><input id="lfgLanguage" maxlength="5" placeholder="ar"></div><div class="field"><label>التفاصيل</label><textarea id="lfgDescription" maxlength="500"></textarea></div><button type="submit">نشر الإعلان</button></form><p id="lfgMsg" class="status"></p><div id="lfgPosts" class="cards"></div></section>
+<section class="panel"><h2>طلبات الصداقة</h2><div id="requests" class="cards"></div><p id="requestsMsg" class="status"></p></section>
+<section class="panel"><h2>الحظر</h2><div class="row"><input id="blockUser" placeholder="معرّف حساب اللاعب UUID" style="background:#08131d;color:white;border:1px solid #304656;border-radius:9px;padding:10px"><button id="blockBtn" class="danger">حظر الحساب</button></div><p id="blockMsg" class="status">يمكنك حظر لاعب من ملفه عبر زر الحظر.</p></section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+<script>
+const cfg=window.NEXUS_SUPABASE_CONFIG;
+const client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let currentUser=null;
+const $=id=>document.getElementById(id);
+const msg=(id,s)=>$(id).textContent=s||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function refresh(){
+ const {data:{user}}=await client.auth.getUser(); currentUser=user;
+ $('authPanel').classList.toggle('hidden',!!user); $('app').classList.toggle('hidden',!user); $('signOut').classList.toggle('hidden',!user);
+ if(!user)return;
+ await loadProfile(); await loadPlayers(); await loadPosts(); await loadRequests();
+}
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});msg('authMsg',error?error.message:'تم تسجيل الدخول');if(!error)await refresh()});
+$('signup').onclick=async()=>{const {data,error}=await client.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{emailRedirectTo:location.origin+location.pathname}});msg('authMsg',error?error.message:(data.session?'تم إنشاء الحساب':'تم إرسال رابط التأكيد إلى بريدك الإلكتروني'))};
+$('reset').onclick=async()=>{const email=$('email').value.trim();if(!email){msg('authMsg','اكتب البريد أولاً');return}const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg('authMsg',error?error.message:'إذا كان البريد مسجلاً فستصلك رسالة الاستعادة')};
+$('signOut').onclick=async()=>{await client.auth.signOut();await refresh()};
+async function loadProfile(){
+ const {data,error}=await client.from('community_profiles').select('*').eq('user_id',currentUser.id).maybeSingle();
+ if(error){msg('profileMsg',error.message);return}
+ if(data){$('username').value=data.username;$('displayName').value=data.display_name||'';$('country').value=data.country_code||'';$('language').value=data.language_code||'';$('games').value=(data.favorite_games||[]).join(', ');$('bio').value=data.bio||'';$('discoverable').checked=data.is_discoverable}
+ else {$('displayName').value=currentUser.user_metadata?.display_name||'';$('username').value=(currentUser.email?.split('@')[0]||'player').replace(/[^A-Za-z0-9_]/g,'_').slice(0,24).padEnd(3,'x')}
+}
+$('profileForm').onsubmit=async e=>{e.preventDefault();const row={user_id:currentUser.id,username:$('username').value.trim(),display_name:$('displayName').value.trim(),country_code:$('country').value.trim().toUpperCase()||null,language_code:$('language').value.trim()||null,favorite_games:$('games').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,20),bio:$('bio').value.trim(),is_discoverable:$('discoverable').checked};const {error}=await client.from('community_profiles').upsert(row,{onConflict:'user_id'});msg('profileMsg',error?error.message:'تم حفظ ملفك بنجاح');if(!error)await loadPlayers()};
+async function loadPlayers(){
+ const {data,error}=await client.from('community_profiles').select('user_id,username,display_name,country_code,language_code,favorite_games,bio').eq('is_discoverable',true).limit(50);
+ if(error){msg('playersMsg',error.message);return}
+ const game=$('searchGame').value.trim().toLowerCase(),country=$('searchCountry').value.trim().toUpperCase(),language=$('searchLanguage').value.trim().toLowerCase();
+ const rows=(data||[]).filter(p=>p.user_id!==currentUser.id&&(!country||p.country_code===country)&&(!language||(p.language_code||'').toLowerCase()===language)&&(!game||(p.favorite_games||[]).some(g=>g.toLowerCase().includes(game))));
+ $('players').innerHTML=rows.map(p=>'<article class="item"><h3>'+esc(p.display_name||p.username)+'</h3><p>@'+esc(p.username)+' · '+esc(p.country_code||'—')+' · '+esc(p.language_code||'—')+'</p><p>'+esc((p.favorite_games||[]).join(', '))+'</p><p>'+esc(p.bio)+'</p><div class="row"><button data-friend="'+esc(p.user_id)+'">طلب صداقة</button><button class="danger" data-block="'+esc(p.user_id)+'">حظر</button></div></article>').join('')||'<p class="muted">لا يوجد لاعبون مطابقون حالياً.</p>';
+ $('players').querySelectorAll('[data-friend]').forEach(b=>b.onclick=()=>sendFriend(b.dataset.friend));
+ $('players').querySelectorAll('[data-block]').forEach(b=>b.onclick=()=>blockPlayer(b.dataset.block));
+}
+$('searchPlayers').onclick=loadPlayers;
+async function sendFriend(id){const {error}=await client.from('community_friend_requests').insert({sender_id:currentUser.id,receiver_id:id});msg('playersMsg',error?error.message:'تم إرسال طلب الصداقة');await loadRequests()}
+async function blockPlayer(id){const {error}=await client.from('community_blocks').insert({blocker_id:currentUser.id,blocked_id:id});msg('playersMsg',error?error.message:'تم حظر اللاعب');await loadPlayers()}
+$('blockBtn').onclick=()=>blockPlayer($('blockUser').value.trim());
+$('lfgForm').onsubmit=async e=>{e.preventDefault();const row={user_id:currentUser.id,game:$('lfgGame').value.trim(),title:$('lfgTitle').value.trim(),platform:$('lfgPlatform').value.trim()||null,region:$('lfgRegion').value.trim()||null,language_code:$('lfgLanguage').value.trim()||null,description:$('lfgDescription').value.trim()};const {error}=await client.from('community_lfg_posts').insert(row);msg('lfgMsg',error?error.message:'تم نشر إعلانك');if(!error){$('lfgForm').reset();await loadPosts()}};
+async function loadPosts(){const {data,error}=await client.from('community_lfg_posts').select('id,user_id,game,title,description,language_code,region,platform,created_at').eq('status','open').order('created_at',{ascending:false}).limit(40);if(error){msg('lfgMsg',error.message);return}$('lfgPosts').innerHTML=(data||[]).map(p=>'<article class="item"><h3>'+esc(p.title)+'</h3><p>'+esc(p.game)+' · '+esc(p.platform||'')+' · '+esc(p.region||'')+'</p><p>'+esc(p.description)+'</p>'+(p.user_id===currentUser.id?'<button class="secondary" data-close="'+esc(p.id)+'">إغلاق الإعلان</button>':'')+'</article>').join('')||'<p class="muted">لا توجد إعلانات بعد.</p>';$('lfgPosts').querySelectorAll('[data-close]').forEach(b=>b.onclick=async()=>{const {error}=await client.from('community_lfg_posts').update({status:'closed'}).eq('id',b.dataset.close);msg('lfgMsg',error?error.message:'تم إغلاق الإعلان');await loadPosts()})}
+async function loadRequests(){const {data,error}=await client.from('community_friend_requests').select('id,sender_id,receiver_id,status,created_at').or('sender_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(30);if(error){msg('requestsMsg',error.message);return}$('requests').innerHTML=(data||[]).map(r=>'<article class="item"><p>طلب من: '+esc(r.sender_id===currentUser.id?'أنت':r.sender_id)+'</p><p>إلى: '+esc(r.receiver_id===currentUser.id?'أنت':r.receiver_id)+'</p><p>الحالة: '+esc(r.status)+'</p>'+(r.receiver_id===currentUser.id&&r.status==='pending'?'<button data-accept="'+r.id+'">قبول</button> <button class="secondary" data-decline="'+r.id+'">رفض</button>':'')+'</article>').join('')||'<p class="muted">لا توجد طلبات صداقة.</p>';$('requests').querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>updateRequest(b.dataset.accept,'accepted'));$('requests').querySelectorAll('[data-decline]').forEach(b=>b.onclick=()=>updateRequest(b.dataset.decline,'declined'))}
+async function updateRequest(id,status){const {error}=await client.from('community_friend_requests').update({status}).eq('id',id);msg('requestsMsg',error?error.message:'تم تحديث الطلب');await loadRequests()}
+client.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+refresh();
+</script></body></html>
