@@ -194,9 +194,13 @@ footer{
  min-width:0;padding:10px;border:1px solid var(--line);
  border-radius:14px;background:#101a24
 }
-.live-deal img{
+.live-deal img,.live-deal .steam-image-placeholder{
  width:104px;height:68px;object-fit:cover;
  border-radius:9px;background:#1b2a36
+}
+.live-deal .steam-image-placeholder{
+ display:grid;place-items:center;color:#8da4b3;
+ font:900 .72rem "Orbitron",sans-serif;letter-spacing:1px
 }
 .live-deal h4{
  font-size:.9rem;line-height:1.4;margin:0 0 6px;color:#f5f8fb;
@@ -286,7 +290,7 @@ footer{
 @media(max-width:620px){
  .deal-list{grid-template-columns:1fr}
  .live-deal{grid-template-columns:92px 1fr}
- .live-deal img{width:92px;height:64px}
+ .live-deal img,.live-deal .steam-image-placeholder{width:92px;height:64px}
  .store-heading h3{font-size:1rem}
 }
 @media(max-width:600px){
@@ -921,13 +925,18 @@ async function loadSteamDeals(){
    }[c]));
 
    const img=/^https:\/\//.test(d.thumb||'')?d.thumb:'';
+   const appId=String(d.steamAppID||'').replace(/\D/g,'');
+   const fallback=appId
+    ?'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'+appId+'/header.jpg'
+    :'';
+   const safeFallback=fallback.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
    const sale=Number(d.salePrice);
    const normal=Number(d.normalPrice);
    const off=Math.round(Number(d.savings)||0);
 
-   const image=img
-    ?'<img loading="lazy" src="'+img+'" alt="">'
-    :'<div></div>';
+   const image=(img||fallback)
+    ?'<img class="steam-cover" loading="lazy" src="'+(img||fallback)+'" data-fallback="'+safeFallback+'" alt="'+title+'">'
+    :'<div class="steam-image-placeholder">STEAM</div>';
 
    return '<article class="live-deal">'+image+
     '<div><h4>'+title+'</h4><div class="prices">'+
@@ -937,6 +946,21 @@ async function loadSteamDeals(){
     '<a class="deal-open" href="https://www.cheapshark.com/redirect?dealID='+encodeURIComponent(d.dealID)+'" target="_blank" rel="noopener noreferrer">'+
     (ar?'عرض الصفقة ↗':'View deal ↗')+'</a></div></article>';
   }).join('');
+
+  box.querySelectorAll('img.steam-cover').forEach(image=>{
+   image.addEventListener('error',()=>{
+    const fallback=image.dataset.fallback;
+    if(fallback&&!image.dataset.fallbackTried){
+     image.dataset.fallbackTried='1';
+     image.src=fallback;
+    }else{
+     const placeholder=document.createElement('div');
+     placeholder.className='steam-image-placeholder';
+     placeholder.textContent='STEAM';
+     image.replaceWith(placeholder);
+    }
+   });
+  });
 
  }catch(error){
   console.warn('Steam deals error:',error);
