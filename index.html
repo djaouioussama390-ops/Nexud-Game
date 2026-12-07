@@ -279,3 +279,18 @@ async function loadSteamDeals(){
 }
 loadSteamDeals();
 </script></body></html>
+
+<style>
+@media(max-width:600px){
+  body{overflow-x:hidden!important}
+  .wrap{width:100%!important;padding:12px!important}
+  header{flex-wrap:wrap!important}
+  nav{display:none!important}
+  .hero{padding:25px 15px!important;min-height:auto!important}
+  .cards,.deal-grid,.quick,.deal-list{
+    grid-template-columns:1fr!important;
+  }
+  .card,.deal,.live-deal{width:100%!important;min-width:0!important}
+  img{max-width:100%;height:auto}
+}
+</style>
